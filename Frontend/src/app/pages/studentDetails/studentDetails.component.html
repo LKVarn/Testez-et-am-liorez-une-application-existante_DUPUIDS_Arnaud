@@ -1,0 +1,51 @@
+<h1 class="title">EtuBlibliothèque</h1>
+
+<main class="student-details-container">
+  <h2>Détails de l’étudiant</h2>
+
+  @if (isLoading) {
+  <p role="status">Chargement des informations…</p>
+  }
+
+  @if (errorMessage) {
+  <div class="error-message" role="alert">
+    {{ errorMessage }}
+  </div>
+  }
+
+  @if (student) {
+  <dl class="student-details">
+    <div class="detail-row">
+      <dt>Identifiant</dt>
+      <dd>{{ student.id }}</dd>
+    </div>
+    <div class="detail-row">
+      <dt>Prénom</dt>
+      <dd>{{ student.firstName }}</dd>
+    </div>
+    <div class="detail-row">
+      <dt>Nom</dt>
+      <dd>{{ student.lastName }}</dd>
+    </div>
+    <div class="detail-row">
+      <dt>Section</dt>
+      <dd>{{ student.section }}</dd>
+    </div>
+    <div class="detail-row">
+      <dt>Enregistré le</dt>
+      <dd>{{ student.firstVisit | date: 'dd/MM/yyyy HH:mm' }}</dd>
+    </div>
+  </dl>
+  @if (!confirmDelete) {
+  <button class="btnaction" [routerLink]="['/dashboard/userList/ModifyStudent', student.id]">Modifier</button>
+  <a class="back-link" routerLink="/dashboard/userList">Retour à la liste des étudiants</a>
+
+  } @else {
+  <button class="btnaction_delete" [disabled]="isDeleting" (click)="onDeleteStudent()">
+    Confirmer la suppression ?
+  </button>
+  <a class="back-link" routerLink="/dashboard/userList">... ou annuler la suppression</a>
+
+  }
+  }
+</main>

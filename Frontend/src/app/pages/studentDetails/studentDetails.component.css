@@ -1,0 +1,62 @@
+.student-details-container {
+  width: min(100% - 32px, 600px);
+  margin: 30px auto 48px;
+  padding: 28px;
+  border: 2px solid #BB96F5;
+  border-radius: 20px;
+  background-color: #FFFFFF;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.55);
+  color: #211D29;
+}
+
+.student-details-container h2 {
+  margin: 0 0 24px;
+  font-size: 30px;
+  font-weight: normal;
+  text-align: center;
+}
+
+.student-details {
+  margin: 0 0 24px;
+}
+
+.detail-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) 2fr;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(33, 29, 41, 0.12);
+}
+
+.detail-row dt {
+  font-weight: bold;
+}
+
+.detail-row dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.error-message {
+  margin-bottom: 18px;
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  background-color: #f8d7da;
+  color: #842029;
+}
+
+.back-link {
+  padding-left: 24px;
+  color: #5D3C91;
+}
+
+@media (max-width: 600px) {
+  .student-details-container {
+    padding: 22px 18px;
+  }
+
+  .detail-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
