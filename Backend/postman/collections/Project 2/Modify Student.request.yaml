@@ -1,0 +1,12 @@
+$kind: http-request
+description: Update all student details in one request
+url: http://localhost:8080/api/modifyStudents/1
+method: PUT
+body:
+  type: json
+  content: '{"firstName": "Alex", "lastName": "Max", "section": "Second"}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_166q}}"
+order: 5661

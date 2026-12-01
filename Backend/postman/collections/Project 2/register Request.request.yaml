@@ -1,0 +1,17 @@
+$kind: http-request
+url: localhost:8080/api/register
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"firstName\": \"test_firstname\",\r
+
+    \    \"lastName\": \"test_lastname\",\r
+
+    \    \"login\": \"user\",\r
+
+    \    \"password\": \"password\"\r
+
+    }"
+order: 1000
