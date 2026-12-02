@@ -21,7 +21,7 @@ export class StudentService {
   createStudent(student: NewStudent): Observable<unknown> {
     const token = sessionStorage.getItem('token');
 
-    return this.httpClient.post<unknown>('/api/createStudent', student, {
+    return this.httpClient.post<unknown>('/api/student', student, {
       headers: {
         Authorization: `Bearer ${token}`
       }
@@ -41,7 +41,7 @@ export class StudentService {
   updateStudent(id: string, student: NewStudent): Observable<unknown> {
     const token = sessionStorage.getItem('token');
 
-    return this.httpClient.put<unknown>(`/api/modifyStudents/${encodeURIComponent(id)}`, student, {
+    return this.httpClient.put<unknown>(`/api/students/${encodeURIComponent(id)}`, student, {
       headers: {
         Authorization: `Bearer ${token}`
       }
