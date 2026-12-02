@@ -20,7 +20,7 @@ import lombok.extern.slf4j.Slf4j;
 public class StudentService {
 
 	private final StudentRepository studentRepository;
-	private final VisiteRepository visiteRepository;
+	private final VisiteService visiteService;
 
 	public String createStudent(Student student) {
 		if (student.getFirstVisit() == null) {
@@ -40,7 +40,7 @@ public void deleteStudent(Long id) {
             .orElseThrow(() ->
                     new IllegalArgumentException("Student not found with id: " + id));
 
-    visiteRepository.deleteByStudent(student);
+    visiteService.deleteAllVisitesByStudent(student);
     studentRepository.delete(student);
 }
 

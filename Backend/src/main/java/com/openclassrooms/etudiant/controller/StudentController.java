@@ -25,7 +25,7 @@ public class StudentController {
     private final StudentService studentService;
     private final StudentDtoMapper studentDtoMapper;
 
-    @PostMapping("/api/createStudent")
+    @PostMapping("/api/student")
     public ResponseEntity<?> register(@Valid @RequestBody StudentDTO studentDTO) {
         studentService.createStudent(studentDtoMapper.toEntity(studentDTO));
         return new ResponseEntity<>(HttpStatus.CREATED);
@@ -41,7 +41,7 @@ public class StudentController {
         return ResponseEntity.ok(studentService.getStudentById(id));
     }
 
-    @PutMapping("/api/modifyStudents/{id}")
+    @PutMapping("/api/students/{id}")
     public ResponseEntity<Void> updateStudent(@PathVariable Long id, @Valid @RequestBody StudentDTO request) {
         studentService.updateStudent(id, request.firstName(), request.lastName(), request.section());
         return ResponseEntity.noContent().build();

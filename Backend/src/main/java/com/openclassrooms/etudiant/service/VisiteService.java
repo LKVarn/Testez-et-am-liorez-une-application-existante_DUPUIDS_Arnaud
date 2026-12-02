@@ -29,4 +29,10 @@ public class VisiteService {
 		return "200";
 	}
 
+	public void deleteAllVisitesByStudent(Student student) {
+		visiteRepository.deleteByStudent(student);
+	}
+
+	
+
 }
