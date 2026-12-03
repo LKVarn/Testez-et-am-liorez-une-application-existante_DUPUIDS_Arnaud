@@ -8,6 +8,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
@@ -24,10 +26,13 @@ public class UserServiceTest {
     private static final String LAST_NAME = "Doe";
     private static final String LOGIN = "LOGIN";
     private static final String PASSWORD = "PASSWORD";
+    private static final String TOKEN = "fake-jwt-token";
     @Mock
     private UserRepository userRepository;
     @Mock
     private PasswordEncoder passwordEncoder;
+    @Mock
+    private JwtService jwtService;
     @InjectMocks
     private UserService userService;
 
@@ -75,4 +80,44 @@ public class UserServiceTest {
         verify(userRepository).save(userCaptor.capture());
         assertThat(userCaptor.getValue()).isEqualTo(user);
     }
+
+    @Test
+    public void test_login_user_is_not_present() {
+    when(userRepository.findByLogin(any())).thenReturn(Optional.empty());
+    Assertions.assertThrows(BadCredentialsException.class, () -> userService.login(LOGIN, PASSWORD));
+    }
+
+    @Test
+    public void test_login_user_bad_password() {
+        User user = new User();
+        user.setFirstName(FIRST_NAME);
+        user.setLastName(LAST_NAME);
+        user.setLogin(LOGIN);
+        user.setPassword(PASSWORD);
+    when(userRepository.findByLogin(any())).thenReturn(Optional.of(user));
+    when(passwordEncoder.matches(any(), any())).thenReturn(false);
+    Assertions.assertThrows(BadCredentialsException.class, () -> userService.login(LOGIN, PASSWORD));
+    }
+
+    @Test
+    public void test_login_user() {
+        User user = new User();
+        user.setFirstName(FIRST_NAME);
+        user.setLastName(LAST_NAME);
+        user.setLogin(LOGIN);
+        user.setPassword(PASSWORD);
+    when(userRepository.findByLogin(any())).thenReturn(Optional.of(user));
+    when(passwordEncoder.matches(any(), any())).thenReturn(true);
+    when(jwtService.generateToken(any())).thenReturn(TOKEN);
+
+    String actualToken = userService.login(LOGIN, PASSWORD);
+
+    ArgumentCaptor<UserDetails> userDetailsCaptor = ArgumentCaptor.forClass(UserDetails.class);
+        verify(jwtService).generateToken(userDetailsCaptor.capture());
+        assertThat(userDetailsCaptor.getValue().getUsername()).isEqualTo(LOGIN);
+        assertThat(userDetailsCaptor.getValue().getPassword()).isEqualTo(PASSWORD);
+    }
+
 }
+
+ 

@@ -29,8 +29,9 @@ public class VisiteService {
 		return "200";
 	}
 
-	public void deleteAllVisitesByStudent(Student student) {
+	public String deleteAllVisitesByStudent(Student student) {
 		visiteRepository.deleteByStudent(student);
+		return "200";
 	}
 
 	
