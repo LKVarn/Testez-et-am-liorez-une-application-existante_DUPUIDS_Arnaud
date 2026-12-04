@@ -32,6 +32,7 @@ public class StudentService {
 	
 	public List<Student> getAllStudent()
 	{
+        log.info("Find All Student");
 		return studentRepository.findAll();
 	}
 
