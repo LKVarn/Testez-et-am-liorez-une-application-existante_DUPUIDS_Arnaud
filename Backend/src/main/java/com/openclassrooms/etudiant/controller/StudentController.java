@@ -4,8 +4,12 @@ import com.openclassrooms.etudiant.dto.StudentDTO;
 import com.openclassrooms.etudiant.entities.Student;
 import com.openclassrooms.etudiant.mapper.StudentDtoMapper;
 import com.openclassrooms.etudiant.service.StudentService;
+
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -32,7 +36,7 @@ public class StudentController {
     }
 
     @GetMapping("/api/students")
-    public ResponseEntity<?> getAllStudent() {
+    public ResponseEntity<List<Student>> getAllStudent() {
         return ResponseEntity.ok(studentService.getAllStudent());
     }
 

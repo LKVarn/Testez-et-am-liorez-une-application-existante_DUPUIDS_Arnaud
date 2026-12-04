@@ -22,12 +22,12 @@ public class StudentService {
 	private final StudentRepository studentRepository;
 	private final VisiteService visiteService;
 
-	public String createStudent(Student student) {
+	public Student createStudent(Student student) {
 		if (student.getFirstVisit() == null) {
 			student.setFirstVisit(new Date());
 		}
-		studentRepository.save(student);
-		return "200";
+		return studentRepository.save(student);
+		
 	}
 	
 	public List<Student> getAllStudent()
@@ -36,14 +36,14 @@ public class StudentService {
 		return studentRepository.findAll();
 	}
 
-public void deleteStudent(Long id) {
-    Student student = studentRepository.findById(id)
+	public void deleteStudent(Long id) {
+		Student student = studentRepository.findById(id)
             .orElseThrow(() ->
                     new IllegalArgumentException("Student not found with id: " + id));
 
-    visiteService.deleteAllVisitesByStudent(student);
-    studentRepository.delete(student);
-}
+		visiteService.deleteAllVisitesByStudent(student);
+		studentRepository.delete(student);
+	}
 
 	public Student getStudentById(Long id) {
 		return studentRepository.findById(id)

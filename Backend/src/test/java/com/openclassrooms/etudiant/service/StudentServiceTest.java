@@ -48,7 +48,7 @@ class StudentServiceTest {
         Date beforeCall = new Date();
         student.setFirstVisit(null);
 
-        String result = studentService.createStudent(student);
+        Student result = studentService.createStudent(student);
 
         Date afterCall = new Date();
 
@@ -62,7 +62,7 @@ class StudentServiceTest {
         Date existingDate = new Date(1700000000000L);
         student.setFirstVisit(existingDate);
 
-        String result = studentService.createStudent(student);
+        Student result = studentService.createStudent(student);
 
         assertThat(result).isEqualTo("200");
         assertThat(student.getFirstVisit()).isEqualTo(existingDate);

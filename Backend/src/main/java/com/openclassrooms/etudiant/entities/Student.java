@@ -37,6 +37,7 @@ public class Student  {
     @Column(name = "section", nullable = false)
     private String section;
     
+    //retirer
     @Column(name = "firstVisit", nullable = false)
     private Date firstVisit;
     
