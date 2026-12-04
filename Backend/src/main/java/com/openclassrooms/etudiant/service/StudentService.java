@@ -7,7 +7,6 @@ import org.springframework.stereotype.Service;
 
 import com.openclassrooms.etudiant.entities.Student;
 import com.openclassrooms.etudiant.repository.StudentRepository;
-import com.openclassrooms.etudiant.repository.VisiteRepository;
 
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -20,7 +19,6 @@ import lombok.extern.slf4j.Slf4j;
 public class StudentService {
 
 	private final StudentRepository studentRepository;
-	private final VisiteService visiteService;
 
 	public Student createStudent(Student student) {
 		return studentRepository.save(student);
@@ -38,7 +36,6 @@ public class StudentService {
             .orElseThrow(() ->
                     new IllegalArgumentException("Student not found with id: " + id));
 
-		visiteService.deleteAllVisitesByStudent(student);
 		studentRepository.delete(student);
 	}
 

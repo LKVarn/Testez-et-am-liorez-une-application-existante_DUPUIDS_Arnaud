@@ -24,15 +24,13 @@ class StudentServiceTest {
     @Mock
     private StudentRepository studentRepository;
 
-    @Mock
-    private VisiteService visiteService;
 
     private StudentService studentService;
     private Student student;
 
     @BeforeEach
     void setUp() {
-        studentService = new StudentService(studentRepository, visiteService);
+        studentService = new StudentService(studentRepository);
 
         student = new Student();
         student.setId(1L);
@@ -88,7 +86,6 @@ class StudentServiceTest {
         studentService.deleteStudent(1L);
 
         verify(studentRepository).findById(1L);
-        verify(visiteService).deleteAllVisitesByStudent(student);
         verify(studentRepository).delete(student);
     }
 
@@ -100,7 +97,6 @@ class StudentServiceTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("Student not found with id: 99");
 
-        verify(visiteService, never()).deleteAllVisitesByStudent(any());
         verify(studentRepository, never()).delete(any());
     }
 
