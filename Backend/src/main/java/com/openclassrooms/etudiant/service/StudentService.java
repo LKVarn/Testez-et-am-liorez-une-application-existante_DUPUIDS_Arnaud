@@ -23,9 +23,6 @@ public class StudentService {
 	private final VisiteService visiteService;
 
 	public Student createStudent(Student student) {
-		if (student.getFirstVisit() == null) {
-			student.setFirstVisit(new Date());
-		}
 		return studentRepository.save(student);
 		
 	}

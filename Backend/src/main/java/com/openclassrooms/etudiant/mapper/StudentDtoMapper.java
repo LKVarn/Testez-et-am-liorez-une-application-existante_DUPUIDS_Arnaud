@@ -14,7 +14,6 @@ public interface StudentDtoMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "created_at", ignore = true)
     @Mapping(target = "updated_at", ignore = true)
-    @Mapping(target = "firstVisit", ignore = true)
     Student toEntity(StudentDTO studentDTO);
 
 }

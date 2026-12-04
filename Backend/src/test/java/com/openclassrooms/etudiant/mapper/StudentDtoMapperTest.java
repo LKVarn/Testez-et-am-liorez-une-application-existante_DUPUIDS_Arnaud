@@ -33,7 +33,6 @@ class StudentDtoMapperTest {
         assertThat(entity.getId()).isNull();
         assertThat(entity.getCreated_at()).isNull();
         assertThat(entity.getUpdated_at()).isNull();
-        assertThat(entity.getFirstVisit()).isNull();
     }
 
     @Test
